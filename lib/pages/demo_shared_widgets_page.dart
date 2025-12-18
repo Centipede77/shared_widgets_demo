@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+
 import '../shared/widgets/app_button.dart';
 import '../shared/widgets/app_input.dart';
 import '../shared/widgets/app_select.dart';
+import '../shared/widgets/animated_counter.dart';
 
 class DemoSharedWidgetsPage extends StatefulWidget {
   const DemoSharedWidgetsPage({super.key});
@@ -38,7 +40,10 @@ class _DemoSharedWidgetsPageState extends State<DemoSharedWidgetsPage> {
       padding: const EdgeInsets.only(top: 18, bottom: 10),
       child: Text(
         text,
-        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+        style: const TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }
@@ -55,6 +60,9 @@ class _DemoSharedWidgetsPageState extends State<DemoSharedWidgetsPage> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              // =======================
+              // 1) AppButton
+              // =======================
               _sectionTitle("1) AppButton — всі варіанти"),
               Wrap(
                 spacing: 12,
@@ -110,13 +118,17 @@ class _DemoSharedWidgetsPageState extends State<DemoSharedWidgetsPage> {
                 ],
               ),
 
+              // =======================
+              // 2) AppInput
+              // =======================
               _sectionTitle("2) AppInput — всі варіанти"),
               AppInput(
                 controller: nameCtrl,
                 label: "Name",
                 hint: "Enter your name",
                 prefixIcon: const Icon(Icons.person_outline),
-                validator: (v) => (v == null || v.trim().isEmpty) ? "Name is required" : null,
+                validator: (v) =>
+                    (v == null || v.trim().isEmpty) ? "Name is required" : null,
               ),
               const SizedBox(height: 12),
 
@@ -127,7 +139,9 @@ class _DemoSharedWidgetsPageState extends State<DemoSharedWidgetsPage> {
                 prefixIcon: const Icon(Icons.lock_outline),
                 obscureText: true,
                 textInputAction: TextInputAction.done,
-                validator: (v) => (v != null && v.length >= 6) ? null : "Min 6 chars",
+                validator: (v) => (v != null && v.length >= 6)
+                    ? null
+                    : "Min 6 chars",
               ),
               const SizedBox(height: 12),
 
@@ -157,6 +171,9 @@ class _DemoSharedWidgetsPageState extends State<DemoSharedWidgetsPage> {
                 prefixIcon: Icon(Icons.block),
               ),
 
+              // =======================
+              // 3) AppSelect
+              // =======================
               _sectionTitle("3) AppSelect — всі варіанти"),
               AppSelect<String>(
                 label: "City (required)",
@@ -189,8 +206,47 @@ class _DemoSharedWidgetsPageState extends State<DemoSharedWidgetsPage> {
                 onChanged: (_) {},
               ),
 
-              const SizedBox(height: 18),
+              // =======================
+              // 4) AnimatedCounter (Part 2)
+              // =======================
+              _sectionTitle("4) AnimatedCounter — варіанти використання"),
 
+              const SizedBox(height: 8),
+
+              // 1) Default
+              const AnimatedCounter(),
+
+              const SizedBox(height: 16),
+
+              // 2) Small max + initial value
+              const AnimatedCounter(
+                initialValue: 3,
+                maxValue: 10,
+              ),
+
+              const SizedBox(height: 16),
+
+              // 3) Slower animation duration
+              const AnimatedCounter(
+                initialValue: 0,
+                maxValue: 20,
+                animationDuration: Duration(milliseconds: 700),
+              ),
+
+              const SizedBox(height: 16),
+
+              // 4) Custom primary color
+              const AnimatedCounter(
+                initialValue: 5,
+                maxValue: 15,
+                primaryColor: Colors.purple,
+              ),
+
+              const SizedBox(height: 22),
+
+              // =======================
+              // Validate
+              // =======================
               AppButton(
                 type: AppButtonType.filled,
                 label: "Validate form",
